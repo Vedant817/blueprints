@@ -46,6 +46,15 @@ four flows that now fail fast (cfbae0e7); #5137 null-safe commit parsing + regre
 (4f668d01 — it was the only `False` in the catalog). **Merged upstream 2026-12-14:** #5133 (TLS/fail-fast), #5134 (AWS argv/parallel), #5135 (verified downloads), #5138 (requests timeouts), #5140 (fail-fast batch 2), #5145 (PT30M timeouts) — present in upstream `main` @ `d863b0ba`.
 Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166, #5167, #5168, #5169, #5170, #5171, #5172, #5173, #5174, #5175, #5176 (all MERGEABLE).
 
+Turn 18 (final census classes, all dispositioned): keyless Webhook triggers 0 in
+disjoint files; secrets in SQL text 2 (s3-trigger-duckdb region literal — benign;
+clickhouse-dimension postgresql() password literal — needs named-collection redesign,
+documented, not mechanical); allowFailure on Fail tasks 3 — all documented intentional
+patterns (cosmetic marker / handled rollback / WARNING dead-letter iteration);
+plaintext-http auth hits are internal-service defaults by design. Docker daemon
+intermittently wedged (create hangs; worked turn 8/16) — live validation of any future
+branches uses the prepared driver when healthy. Disjoint backlog: exhausted.
+
 Turn 17: apps/ + dashboards/ audited (13 files) — EE UI/chart definitions with no
 scripts, images, secrets, or shell/SQL execution; PUBLIC app access is documented
 by-design for demos. No patterns found. Upstream unchanged since aac2fca1; disjoint
