@@ -63,6 +63,14 @@ container started, but health endpoint never responded within ~15 min and Docker
 intermittently returns 500s / hangs on logs — validation driver (kestractl + token dance)
 is prepared at the operator's temp dir; rerunning it once the daemon is healthy is the
 remaining local-validation step. Maintainer EE validation merged 6 PRs meanwhile.
+RESOLVED (turn 8): Kestra OSS container brought healthy (config + basic-auth; Docker API
+version pin 1.44 for daemon 500s; MSYS_NO_PATHCONV for config path). Ran
+`kestractl flows validate` (v3.6.1, checksum-verified) over every open PR branch's changed
+flows: #5137 3/3, #5151 16/16, #5162 4/4, #5163 57/57, #5164 60/60, #5165 88/88, #5166 8/8,
+#5167 18/18 clean; #5139 2/6, #5159 36/38, #5161 199/201, #5168-#5171 59/60 each — every
+failure is a pre-existing EE-only plugin type/absent-on-OSS feature (spot-verified
+identical on unmodified main), none introduced by these diffs. Evidence commented on
+each PR. Local container removed after validation.
 
 Turn 5: #5164 PT60M probe batch (60 files/89 tasks), #5165 final probe-class batch
 (88 files/115 tasks — probe-class timeout sweep complete), #5166 quoting standalone
