@@ -46,6 +46,13 @@ four flows that now fail fast (cfbae0e7); #5137 null-safe commit parsing + regre
 (4f668d01 — it was the only `False` in the catalog). **Merged upstream 2026-12-14:** #5133 (TLS/fail-fast), #5134 (AWS argv/parallel), #5135 (verified downloads), #5138 (requests timeouts), #5140 (fail-fast batch 2), #5145 (PT30M timeouts) — present in upstream `main` @ `d863b0ba`.
 Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166, #5167, #5168, #5169, #5170, #5171, #5172, #5173, #5174, #5175, #5176 (all MERGEABLE).
 
+Turn 16: live Kestra validation COMPLETED for the remaining branches (#5173 46/46,
+#5175 15/15, #5176 18/18 clean; #5174 11/12 with the sole failure being the pre-existing
+EE-assets restriction in asset-onboard-vm-user). Every open PR branch has now been
+validated on a live Kestra server; remaining failures anywhere are EE-only types that
+also fail on unmodified main under OSS. Upstream main unchanged since aac2fca1, so the
+disjoint censuses (all zero) stand.
+
 Turn 15: feedback re-scan clean (no new maintainer/Codex items). Docker daemon now
 unreachable (pipe missing / create hangs) — #5173-#5176 live validation remains blocked
 locally; turn-8 live validation stands for the other branches. Final disjoint censuses
