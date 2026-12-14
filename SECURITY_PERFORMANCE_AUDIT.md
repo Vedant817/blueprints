@@ -46,6 +46,14 @@ four flows that now fail fast (cfbae0e7); #5137 null-safe commit parsing + regre
 (4f668d01 — it was the only `False` in the catalog). **Merged upstream 2026-12-14:** #5133 (TLS/fail-fast), #5134 (AWS argv/parallel), #5135 (verified downloads), #5138 (requests timeouts), #5140 (fail-fast batch 2), #5145 (PT30M timeouts) — present in upstream `main` @ `d863b0ba`.
 Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166, #5167, #5168, #5169, #5170, #5171, #5172, #5173, #5174, #5175, #5176, #5177 (all MERGEABLE).
 
+Turn 21: SECRET-typed inputs censused (25 in 18 disjoint files) — Kestra masked-input
+mechanism, by design; converting to namespace secrets would break schedule/webhook
+input interfaces, so dispositioned no-change. All censused classes across flows/,
+apps/, dashboards/ are now dispositioned: merged (6 PRs), open+validated (20 PRs),
+maintainer-declined (concurrency/Kestra digests/exact pins), verified-zero, by-design,
+or environment-blocked (unresolvable digests; Docker-daemon Kestra validation windows).
+Remaining movement: maintainer review/merge, new upstream flows, Docker recovery.
+
 Turn 20: per-branch tip census — 0 unbounded python tasks, remaining :latest only
 Kestra images; [#5177](https://github.com/kestra-io/blueprints/pull/5177) pins
 actions/checkout by SHA in validate-blueprint-tags.yml (workflow supply-chain).
