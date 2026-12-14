@@ -44,7 +44,12 @@ Review fixes pushed after Codex bot review: #5133 gained Slack `errors:` handler
 four flows that now fail fast (cfbae0e7); #5137 null-safe commit parsing + regression test
 (aee5dc31); #5139 `ANSIBLE_HOST_KEY_CHECKING` set to `"True"` so `accept-new` actually applies
 (4f668d01 — it was the only `False` in the catalog). **Merged upstream 2026-12-14:** #5133 (TLS/fail-fast), #5134 (AWS argv/parallel), #5135 (verified downloads), #5138 (requests timeouts), #5140 (fail-fast batch 2), #5145 (PT30M timeouts) — present in upstream `main` @ `d863b0ba`.
-Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166, #5167, #5168, #5169, #5170, #5171, #5172, #5173, #5174, #5175, #5176 (all MERGEABLE).
+Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166, #5167, #5168, #5169, #5170, #5171, #5172, #5173, #5174, #5175, #5176, #5177 (all MERGEABLE).
+
+Turn 20: per-branch tip census — 0 unbounded python tasks, remaining :latest only
+Kestra images; [#5177](https://github.com/kestra-io/blueprints/pull/5177) pins
+actions/checkout by SHA in validate-blueprint-tags.yml (workflow supply-chain).
+Docker/Kestra validation already covers every current branch head (turn 16).
 
 Turn 19: flows-archive/ (609 files) audited — explicitly unindexed/reference-only per
 its README (archived for quality: fake-data and templated copies; return path is a
