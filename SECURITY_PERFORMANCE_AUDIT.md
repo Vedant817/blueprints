@@ -44,7 +44,16 @@ Review fixes pushed after Codex bot review: #5133 gained Slack `errors:` handler
 four flows that now fail fast (cfbae0e7); #5137 null-safe commit parsing + regression test
 (aee5dc31); #5139 `ANSIBLE_HOST_KEY_CHECKING` set to `"True"` so `accept-new` actually applies
 (4f668d01 — it was the only `False` in the catalog). **Merged upstream 2026-12-14:** #5133 (TLS/fail-fast), #5134 (AWS argv/parallel), #5135 (verified downloads), #5138 (requests timeouts), #5140 (fail-fast batch 2), #5145 (PT30M timeouts) — present in upstream `main` @ `d863b0ba`.
-Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166, #5167, #5168 (all MERGEABLE).
+Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166, #5167, #5168, #5169, #5170, #5171 (all MERGEABLE).
+
+Turn 7: timeout batches 6-8 (#5169/#5170/#5171) complete disjoint coverage (248 files);
++126 PT60M insertions consolidated into #5161 branch and its remaining :latest refs
+(atlas/trivy/alpine) pinned there; buf/squawk digests pinned on #5162 branch. Kestra
+validation: image pulled (2nd attempt) and container started, but daemon wedged
+(500s, logs hang >120s, health never responded) — validation driver ready, blocked on
+environment. Remaining :latest on main is then only: Kestra dbt/pydata/tools (declined
+digests), minio/mc + pip-audit + azure-cli (unresolvable), placeholders, and refs inside
+files covered by the open PRs above (#5159/#5167 pin most third-party ones).
 
 Turn 6: #5164/#5165 (PT60M probe batches 3-4, probe-class timeout sweep complete),
 #5167 remaining :latest pins (bitnamilegacy kubectl:1.33.4 per #5151 guidance + 4 digests;
