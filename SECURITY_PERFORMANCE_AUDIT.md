@@ -44,7 +44,15 @@ Review fixes pushed after Codex bot review: #5133 gained Slack `errors:` handler
 four flows that now fail fast (cfbae0e7); #5137 null-safe commit parsing + regression test
 (aee5dc31); #5139 `ANSIBLE_HOST_KEY_CHECKING` set to `"True"` so `accept-new` actually applies
 (4f668d01 — it was the only `False` in the catalog). **Merged upstream 2026-12-14:** #5133 (TLS/fail-fast), #5134 (AWS argv/parallel), #5135 (verified downloads), #5138 (requests timeouts), #5140 (fail-fast batch 2), #5145 (PT30M timeouts) — present in upstream `main` @ `d863b0ba`.
-Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166, #5167, #5168, #5169, #5170, #5171 (all MERGEABLE).
+Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166, #5167, #5168, #5169, #5170, #5171, #5172 (all MERGEABLE).
+
+Turn 8: in-branch timeout completion (+88 PT60M across #5151/#5159/#5162/#5163/#5166
+branches) and in-branch digest pins (#5161 atlas/trivy/alpine, #5162 buf/squawk);
+[#5172](https://github.com/kestra-io/blueprints/pull/5172) final disjoint timeout batch
+(11 tasks — disjoint no-timeout census now zero outside PR-covered files). Re-validated
+on live Kestra after these pushes: #5151 16/16, #5162 4/4, #5166 8/8, #5172 8/8 clean;
+#5159/#5161 unchanged (only pre-existing EE-type failures). Disjoint :latest remainder:
+only maintainer-declined Kestra images, unresolvable minio/azure/pip-audit, placeholders.
 
 Turn 7: timeout batches 6-8 (#5169/#5170/#5171) complete disjoint coverage (248 files);
 +126 PT60M insertions consolidated into #5161 branch and its remaining :latest refs
