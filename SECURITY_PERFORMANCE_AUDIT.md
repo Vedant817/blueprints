@@ -44,7 +44,14 @@ Review fixes pushed after Codex bot review: #5133 gained Slack `errors:` handler
 four flows that now fail fast (cfbae0e7); #5137 null-safe commit parsing + regression test
 (aee5dc31); #5139 `ANSIBLE_HOST_KEY_CHECKING` set to `"True"` so `accept-new` actually applies
 (4f668d01 — it was the only `False` in the catalog). **Merged upstream 2026-12-14:** #5133 (TLS/fail-fast), #5134 (AWS argv/parallel), #5135 (verified downloads), #5138 (requests timeouts), #5140 (fail-fast batch 2), #5145 (PT30M timeouts) — present in upstream `main` @ `d863b0ba`.
-Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166, #5167, #5168, #5169, #5170, #5171, #5172, #5173, #5174 (all MERGEABLE).
+Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166, #5167, #5168, #5169, #5170, #5171, #5172, #5173, #5174, #5175 (all MERGEABLE).
+
+Turn 13: [#5175](https://github.com/kestra-io/blueprints/pull/5175) SQL identifier
+validation (Assert tasks, 15 flows/25 inputs; defaults regex-verified). Deepened census
+found no other disjoint classes: verify=False/shell=True/curl|sh/SSH-no/chmod777/
+pip-mixed/py-shell-exec all zero; privileged hits are docs recipes except copacetic
+buildkit (deliberate). Kestra re-validation of #5174/#5175 blocked: Docker daemon hangs
+on container create in this session (worked in turn 8) — local YAML verification only.
 
 Turn 12: per-branch census at branch tips — unbounded python tasks: 0 across all open
 branches (last one, terragrunt-output-inventory summarize_inventory, fixed on #5174);
