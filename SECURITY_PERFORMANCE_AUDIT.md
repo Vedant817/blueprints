@@ -46,6 +46,14 @@ four flows that now fail fast (cfbae0e7); #5137 null-safe commit parsing + regre
 (4f668d01 — it was the only `False` in the catalog). **Merged upstream 2026-12-14:** #5133 (TLS/fail-fast), #5134 (AWS argv/parallel), #5135 (verified downloads), #5138 (requests timeouts), #5140 (fail-fast batch 2), #5145 (PT30M timeouts) — present in upstream `main` @ `d863b0ba`.
 Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166, #5167, #5168, #5169, #5170, #5171, #5172, #5173, #5174, #5175, #5176 (all MERGEABLE).
 
+Turn 15: feedback re-scan clean (no new maintainer/Codex items). Docker daemon now
+unreachable (pipe missing / create hangs) — #5173-#5176 live validation remains blocked
+locally; turn-8 live validation stands for the other branches. Final disjoint censuses
+all zero: python secret-in-source, apt-get beforeCommands, sleep-polling (1 legitimate
+rate-limit pagination), verify=False/shell=True/curl|sh/SSH-no/chmod777 in code.
+Disjoint backlog is exhausted across every censused class; remaining movement is
+maintainer review/merge of the open series.
+
 Turn 14: [#5176](https://github.com/kestra-io/blueprints/pull/5176) secrets via task env
 (34 interpolations/18 flows, zero secret( left in shell commands of those files).
 In-branch census at tips: 0 unbounded python tasks, remaining :latest only Kestra
