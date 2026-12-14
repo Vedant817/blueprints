@@ -44,7 +44,14 @@ Review fixes pushed after Codex bot review: #5133 gained Slack `errors:` handler
 four flows that now fail fast (cfbae0e7); #5137 null-safe commit parsing + regression test
 (aee5dc31); #5139 `ANSIBLE_HOST_KEY_CHECKING` set to `"True"` so `accept-new` actually applies
 (4f668d01 — it was the only `False` in the catalog). **Merged upstream 2026-12-14:** #5133 (TLS/fail-fast), #5134 (AWS argv/parallel), #5135 (verified downloads), #5138 (requests timeouts), #5140 (fail-fast batch 2), #5145 (PT30M timeouts) — present in upstream `main` @ `d863b0ba`.
-Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163 (all MERGEABLE).
+Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164 (all MERGEABLE).
+
+Turn 4: #5139 Proxmox exception restored per maintainer; #5151 version tags + Helm CA
+propagation. New: #5162 webhook interpolation (SQL escape/env/quoting; census 10 files,
+rest by-design safe), #5163 PT60M timeouts (78 tasks/57 files), #5164 PT60M probe-class
+batch 3 (89 tasks/60 files). Remaining :latest on main: 135 occ/102 files — covered by
+#5159/#5151 when merged except maintainer-declined Kestra dbt/pydata/tools digests and
+unresolvable minio/mc, pip-audit, azure-cli.
 
 Turn 3 additions:
 - #5139: Proxmox sandbox exception per maintainer (known_hosts=/dev/null restored there; accept-new elsewhere). #5151: version tags (bitnamilegacy/kubectl:1.33.4, dtzar/helm-kubectl:4.3.3) + helmdriftwatch CA propagation into kubeconfig (both variants YAML-validated).
