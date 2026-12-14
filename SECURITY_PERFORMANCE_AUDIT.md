@@ -44,7 +44,17 @@ Review fixes pushed after Codex bot review: #5133 gained Slack `errors:` handler
 four flows that now fail fast (cfbae0e7); #5137 null-safe commit parsing + regression test
 (aee5dc31); #5139 `ANSIBLE_HOST_KEY_CHECKING` set to `"True"` so `accept-new` actually applies
 (4f668d01 — it was the only `False` in the catalog). **Merged upstream 2026-12-14:** #5133 (TLS/fail-fast), #5134 (AWS argv/parallel), #5135 (verified downloads), #5138 (requests timeouts), #5140 (fail-fast batch 2), #5145 (PT30M timeouts) — present in upstream `main` @ `d863b0ba`.
-Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164 (all MERGEABLE).
+Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166 (all MERGEABLE).
+
+Turn 5: #5164 PT60M probe batch (60 files/89 tasks), #5165 final probe-class batch
+(88 files/115 tasks — probe-class timeout sweep complete), #5166 quoting standalone
+STRING shell interpolations (8 files, per-hunk reviewed; naive sweep rejected after
+hunk review showed SQL/prose/YAML-quoted contexts it would corrupt). Kestra 2.0 local
+validation: kestractl 3.6.1 (windows, checksum-verified) prepared + validation driver
+written, but `docker pull kestra/kestra:latest` did not complete in two bounded attempts
+(900s timeout, then resume >10min; Docker daemon also intermittently 500s) — blocked on
+environment network/daemon, documented here; maintainer EE validation remains the gate
+(it merged #5133/#5134/#5135/#5138/#5140/#5145).
 
 Turn 4: #5139 Proxmox exception restored per maintainer; #5151 version tags + Helm CA
 propagation. New: #5162 webhook interpolation (SQL escape/env/quoting; census 10 files,
