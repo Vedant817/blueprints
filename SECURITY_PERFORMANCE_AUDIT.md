@@ -20,6 +20,16 @@ Scope scanned: 2,269 YAML files (`flows/` 2,256 + `apps/` 10 + `dashboards/` 3),
 | [#5138](https://github.com/kestra-io/blueprints/pull/5138) | `timeout=` on the only 8 unbounded `requests` calls (AST-audited) | 7 | Silent-server demo: `ReadTimeout` at 2.0s bounded vs still-blocked unbounded |
 | [#5139](https://github.com/kestra-io/blueprints/pull/5139) | `StrictHostKeyChecking=accept-new` (drop `/dev/null` known_hosts) | 7 | Option parses (`ssh -G`); zero `=no` remaining in flows/apps/dashboards |
 | [#5140](https://github.com/kestra-io/blueprints/pull/5140) | Fail-fast instead of fabricated crawl/triage/TLS results | 3 | Diffs inspected; outputs preserved; AST+YAML pass |
+| [#5141](https://github.com/kestra-io/blueprints/pull/5141)–[#5144](https://github.com/kestra-io/blueprints/pull/5144) | Pip→`dependencies:` batches 1–4 (same measured effect as #5136) | 121 | Lone `pip install requests|kestra` universe complete except knative/argo (excluded: overlap with #5133) |
+| [#5145](https://github.com/kestra-io/blueprints/pull/5145) | `timeout: PT30M` on unbounded Python scan tasks (disjoint subset) | 6 files / 7 tasks | Insertions-only; remaining ~112 tasks sit in files already touched by the PRs above (follow-up post-merge to avoid conflicts) |
+| [#5146](https://github.com/kestra-io/blueprints/pull/5146) | Pin `ghcr.io/kestra-io/dbt-*`/`pydata` images by digest (they publish only `:latest`) | 26 files / 36 usages | Digests fetched from GHCR manifests; pinned digest GET returns HTTP 200 |
+| [#5147](https://github.com/kestra-io/blueprints/pull/5147)–#5150 | `concurrency: {limit: 1, behavior: QUEUE}` for Schedule-only sentinel flows | 240 | Batches 1–4 of 11 (613 sentinel-class candidates; 1,059 Schedule-only total) |
+| [#5151](https://github.com/kestra-io/blueprints/pull/5151) | Legacy kubectl flows: verification on (`KUBE_CA_FILE`→`--certificate-authority`), images digest-pinned | 16 | Shell snippet tested (unset→no flag, set→flag argv); zero `insecure-skip-tls-verify` left in those files |
+
+Review fixes pushed after Codex bot review: #5133 gained Slack `errors:` handlers for the
+four flows that now fail fast (cfbae0e7); #5137 null-safe commit parsing + regression test
+(aee5dc31); #5139 `ANSIBLE_HOST_KEY_CHECKING` set to `"True"` so `accept-new` actually applies
+(4f668d01 — it was the only `False` in the catalog). All 19 PRs OPEN + MERGEABLE at last check.
 
 Contribution-rule compliance (README + PR template): all changes inside `flows/`,
 `id` == filename, `extend` 9 fields intact, tags from taxonomy, `demo: false` unchanged,
@@ -34,25 +44,25 @@ dispatches `validate-blueprints` per workflow docs.
 - `curl | sh`: 1 file (TruffleHog `main` branch) — fixed
 - `StrictHostKeyChecking=no`: 7 files / 8 occurrences — fixed, 0 remaining
 - Python `requests.*` without `timeout`: 9 calls / 8 files (AST) — fixed (incl. #5133's create-vm)
-- `pip install` in `beforeCommands`: 234 Python tasks (139 lone `pip install requests|kestra`) — 13 migrated (12 + stale-branch), 126 remain as follow-up
+- `pip install` in `beforeCommands`: 234 Python tasks (139 lone `pip install requests|kestra`) — 137 migrated (#5136, #5137, #5141–#5144); knative/argo remain (overlap with #5133). Non-requests/kestra lone installs (boto3, pydantic, …) still remain.
 - Fabricated-fallback ("simulated") blocks: ≥10 files — 8 fixed (Argo/Harbor/K3s/Knative/TruffleHog/Crawl4AI/Groq/SSL)
 - `Pebble {{ inputs.* }}` inside script/command fields: 445 files; inside SQL/query fields: 251 files — mostly operator-supplied inputs by design (see Remaining)
 
 ## Remaining backlog (documented, not yet PR'd)
 
-1. **`:latest` / untagged container images** — 135 occurrences / 42 distinct images / 109 files
-   (`bitnami/kubectl:latest` 18, `ghcr.io/kestra-io/dbt-*:latest` 29, `minio/mc:latest` 9, …).
-   Kestra's own dbt/pydata GHCR images expose no version tags (registry `tags/list` checked),
-   so pinning needs digest pins (`@sha256:`) as a maintainer-owned migration.
-2. **Legacy kubectl watch flows** (~15 files: certwatch/configjanitor/crony/jobjanitor/…)
-   use untagged `bitnami/kubectl` + `--insecure-skip-tls-verify=true` + unquoted
-   `{{ inputs.namespace }}` in shell. Removing the flag breaks self-signed clusters;
-   needs a CA-input design per flow — deliberately not bundled blindly.
-3. **Task timeouts** — 953/1,012 Python Script tasks have no `timeout:` field (only 218/2,269
-   files have any `timeout` anywhere). A `PT10M`-style default per sentinel class is a
-   follow-up sweep.
-4. **Concurrency guards** — 1,624 files have Schedule triggers, 349 have a `concurrency:` block;
-   overlapping executions of slow sentinels can pile up. Follow-up sweep.
+1. **`:latest` / untagged container images** — 135 occurrences / 42 distinct images / 109 files.
+   Done: Kestra dbt/pydata digests (#5146, 26 files) + legacy kubectl/helm digests (#5151, 16 files).
+   Remaining: third-party images (`minio/mc:latest` 9, `hashicorp/terraform:latest` 7,
+   `cytopia/ansible:latest-tools` 7, `azure-cli:latest` 8, …) — same digest-pin pattern, follow-up batches.
+2. **Legacy kubectl watch flows** — TLS verification + digest pins done (#5151, optional
+   `KUBE_CA_FILE`); residual: unquoted `{{ inputs.namespace }}` / `{{ secret('MASTERURL') }}`
+   in shell (env-var migration follow-up, pattern in #5134/#5137). Self-signed clusters must
+   now set `KUBE_CA_FILE` (fail-closed by design).
+3. **Task timeouts** — 953/1,012 Python Script tasks have no `timeout:` field. Done for the
+   7 tasks in #5145 (disjoint subset); ~112 `requests`-calling tasks remain in files touched
+   by other open PRs — apply identical `PT30M` insertions post-merge to avoid conflicts.
+4. **Concurrency guards** — 1,624 Schedule files, 349 with `concurrency:`. Done: 240 sentinel-class
+   files (#5147–#5150, batches 1–4/11); 373 sentinel-class + non-sentinel remainder follow.
 5. **Pebble interpolation into scripts/SQL** (445 / 251 files): inputs are normally supplied by
    the (trusted) executor; risk concentrates in Webhook-triggered flows where trigger bodies
    reach shell/SQL. Targeted env-var migration is the pattern used in #5134/#5137; full sweep
