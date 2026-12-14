@@ -46,6 +46,12 @@ four flows that now fail fast (cfbae0e7); #5137 null-safe commit parsing + regre
 (4f668d01 — it was the only `False` in the catalog). **Merged upstream 2026-12-14:** #5133 (TLS/fail-fast), #5134 (AWS argv/parallel), #5135 (verified downloads), #5138 (requests timeouts), #5140 (fail-fast batch 2), #5145 (PT30M timeouts) — present in upstream `main` @ `d863b0ba`.
 Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166, #5167, #5168, #5169, #5170, #5171, #5172, #5173, #5174, #5175, #5176, #5177 (all MERGEABLE).
 
+Turn 25: azure-cli RESOLVED — MCR serves tags/manifests anonymously; pinned
+2.94.1 (highest version tag) on #5176 (7 files) and #5164 (1 file), both re-validated
+live on Kestra (18/18, 60/60). minio/mc and pyupio/pip-audit verified GONE from Docker
+Hub (object not found; only unofficial mirrors exist) and unauthenticated-unavailable
+on quay/GHCR — documented unresolvable, left on their tags.
+
 Turn 24: TRUE end-to-end Kestra execution duel (Process runner, stub API 200 branches
 x 100ms): OLD pip+sequential SUCCESS 25s server duration (27.2s client wall);
 NEW cached-deps+parallel run1 54.1s wall (cold cache), steady-state run2 SUCCESS 2s
