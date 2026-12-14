@@ -46,6 +46,15 @@ four flows that now fail fast (cfbae0e7); #5137 null-safe commit parsing + regre
 (4f668d01 — it was the only `False` in the catalog). **Merged upstream 2026-12-14:** #5133 (TLS/fail-fast), #5134 (AWS argv/parallel), #5135 (verified downloads), #5138 (requests timeouts), #5140 (fail-fast batch 2), #5145 (PT30M timeouts) — present in upstream `main` @ `d863b0ba`.
 Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166, #5167, #5168, #5169, #5170, #5171, #5172, #5173, #5174, #5175, #5176 (all MERGEABLE).
 
+Turn 19: flows-archive/ (609 files) audited — explicitly unindexed/reference-only per
+its README (archived for quality: fake-data and templated copies; return path is a
+full rewrite per flow, not hardening). No PR filed there by design. Final-pattern
+censuses in disjoint flows/ files: verify=False 0, shell=True 0, curl|sh 0, SSH-no 0,
+chmod777-in-code 0, python secret-in-source 0, apt-get beforeCommands 0, keyless
+webhooks 0, unbounded requests 0, no-timeout python tasks 0. Docker daemon intermittent
+(create hangs in some sessions, healthy in others); all current branch heads were
+live-validated in turn 16 and no pushes since need re-validation.
+
 Turn 18 (final census classes, all dispositioned): keyless Webhook triggers 0 in
 disjoint files; secrets in SQL text 2 (s3-trigger-duckdb region literal — benign;
 clickhouse-dimension postgresql() password literal — needs named-collection redesign,
