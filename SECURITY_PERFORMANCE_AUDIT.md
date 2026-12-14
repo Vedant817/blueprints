@@ -34,10 +34,16 @@ external APIs (requests) previously unbounded at task level.
 | [#5160](https://github.com/kestra-io/blueprints/pull/5160) | Pip→`dependencies:` for remaining packages (boto3/pydantic/duckdb/Azure/Google/…), fred-forecast requirements.txt inlined | 55 | Pins = current PyPI releases, verified present; sling excluded (Pebble-conditional package) |
 | #5152-#5158 | Concurrency batches 5-11 — sentinel sweep complete | 373 | Total sentinel-class 613/613 |
 
+Maintainer decisions (MartinRst, 2026-12-14):
+- Exact version pins across catalog: **declined** (#5136, #5141–#5144 closed) — welcomed instead as a *single* `dependencies:` PR *without* exact pins → superseded by [#5161](https://github.com/kestra-io/blueprints/pull/5161) (201 flows, unpinned names, source-pinned specs kept, 102 PT30M timeouts included; #5160 closed by author as superseded).
+- Catalog-wide `concurrency:` blocks: **declined** (#5147–#5150 closed by maintainer; #5152–#5158 closed by author citing that guidance) — overlapping-run policy is each team's choice when adapting a template.
+- Digest pins on Kestra's own dbt/pydata images: **declined** (#5146).
+- Legacy kubectl (#5151): TLS change welcomed; digests → **version tags** requested; updated to `bitnamilegacy/kubectl:1.33.4` (bitnami/kubectl proper no longer publishes version tags) + `dtzar/helm-kubectl:4.3.3`.
+
 Review fixes pushed after Codex bot review: #5133 gained Slack `errors:` handlers for the
 four flows that now fail fast (cfbae0e7); #5137 null-safe commit parsing + regression test
 (aee5dc31); #5139 `ANSIBLE_HOST_KEY_CHECKING` set to `"True"` so `accept-new` actually applies
-(4f668d01 — it was the only `False` in the catalog). 28 PRs OPEN at last check (#5133-#5151, #5152-#5160).
+(4f668d01 — it was the only `False` in the catalog). Open at last check: #5133, #5134, #5135, #5137, #5138, #5139, #5140, #5145, #5151, #5159, #5161.
 
 Contribution-rule compliance (README + PR template): all changes inside `flows/`,
 `id` == filename, `extend` 9 fields intact, tags from taxonomy, `demo: false` unchanged,
