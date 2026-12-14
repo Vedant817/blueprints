@@ -44,7 +44,15 @@ Review fixes pushed after Codex bot review: #5133 gained Slack `errors:` handler
 four flows that now fail fast (cfbae0e7); #5137 null-safe commit parsing + regression test
 (aee5dc31); #5139 `ANSIBLE_HOST_KEY_CHECKING` set to `"True"` so `accept-new` actually applies
 (4f668d01 — it was the only `False` in the catalog). **Merged upstream 2026-12-14:** #5133 (TLS/fail-fast), #5134 (AWS argv/parallel), #5135 (verified downloads), #5138 (requests timeouts), #5140 (fail-fast batch 2), #5145 (PT30M timeouts) — present in upstream `main` @ `d863b0ba`.
-Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166, #5167, #5168, #5169, #5170, #5171, #5172 (all MERGEABLE).
+Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166, #5167, #5168, #5169, #5170, #5171, #5172, #5173 (all MERGEABLE).
+
+Turn 9: in-branch PT60M completions (+88 across #5151/#5159/#5162/#5163/#5166 branches);
+[#5173](https://github.com/kestra-io/blueprints/pull/5173) SQL string-literal escaping
+(165 occurrences / 46 flows, quote-doubling; identifiers/whole-query/Assert-validated
+excluded). Re-census: disjoint no-timeout Python tasks = 0 outside PR-covered files;
+disjoint :latest = only declined/unresolvable/placeholder. Kestra re-validation of #5173
+blocked by Docker daemon hang on container create (>15 min) — YAML + escape semantics
+verified locally instead; driver remains ready.
 
 Turn 8: in-branch timeout completion (+88 PT60M across #5151/#5159/#5162/#5163/#5166
 branches) and in-branch digest pins (#5161 atlas/trivy/alpine, #5162 buf/squawk);
