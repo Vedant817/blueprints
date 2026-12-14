@@ -26,10 +26,18 @@ Scope scanned: 2,269 YAML files (`flows/` 2,256 + `apps/` 10 + `dashboards/` 3),
 | [#5147](https://github.com/kestra-io/blueprints/pull/5147)–#5150 | `concurrency: {limit: 1, behavior: QUEUE}` for Schedule-only sentinel flows | 240 | Batches 1–4 of 11 (613 sentinel-class candidates; 1,059 Schedule-only total) |
 | [#5151](https://github.com/kestra-io/blueprints/pull/5151) | Legacy kubectl flows: verification on (`KUBE_CA_FILE`→`--certificate-authority`), images digest-pinned | 16 | Shell snippet tested (unset→no flag, set→flag argv); zero `insecure-skip-tls-verify` left in those files |
 
+Timeout consolidation: +108 `timeout: PT30M` insertions pushed into the existing pip-batch
+branches (#5136, #5141-#5144), #5133 and #5137 (no new PRs, no conflicts) — tasks calling
+external APIs (requests) previously unbounded at task level.
+
+| [#5159](https://github.com/kestra-io/blueprints/pull/5159) | Pin third-party `:latest` images by digest (26 images; minio/mc, pip-audit, azure-cli unresolvable, left tagged) | 38 | Digests from registry manifests, HTTP 200 verified |
+| [#5160](https://github.com/kestra-io/blueprints/pull/5160) | Pip→`dependencies:` for remaining packages (boto3/pydantic/duckdb/Azure/Google/…), fred-forecast requirements.txt inlined | 55 | Pins = current PyPI releases, verified present; sling excluded (Pebble-conditional package) |
+| #5152-#5158 | Concurrency batches 5-11 — sentinel sweep complete | 373 | Total sentinel-class 613/613 |
+
 Review fixes pushed after Codex bot review: #5133 gained Slack `errors:` handlers for the
 four flows that now fail fast (cfbae0e7); #5137 null-safe commit parsing + regression test
 (aee5dc31); #5139 `ANSIBLE_HOST_KEY_CHECKING` set to `"True"` so `accept-new` actually applies
-(4f668d01 — it was the only `False` in the catalog). All 19 PRs OPEN + MERGEABLE at last check.
+(4f668d01 — it was the only `False` in the catalog). 28 PRs OPEN at last check (#5133-#5151, #5152-#5160).
 
 Contribution-rule compliance (README + PR template): all changes inside `flows/`,
 `id` == filename, `extend` 9 fields intact, tags from taxonomy, `demo: false` unchanged,
@@ -44,7 +52,7 @@ dispatches `validate-blueprints` per workflow docs.
 - `curl | sh`: 1 file (TruffleHog `main` branch) — fixed
 - `StrictHostKeyChecking=no`: 7 files / 8 occurrences — fixed, 0 remaining
 - Python `requests.*` without `timeout`: 9 calls / 8 files (AST) — fixed (incl. #5133's create-vm)
-- `pip install` in `beforeCommands`: 234 Python tasks (139 lone `pip install requests|kestra`) — 137 migrated (#5136, #5137, #5141–#5144); knative/argo remain (overlap with #5133). Non-requests/kestra lone installs (boto3, pydantic, …) still remain.
+- `pip install` in `beforeCommands`: 234 Python tasks (139 lone `pip install requests|kestra`) — 137 migrated (#5136, #5137, #5141–#5144); knative/argo remain (overlap with #5133). Non-requests/kestra lone installs migrated in #5160 (54 files + fred-forecast manual); sling remains (Pebble-conditional). Multi-entry beforeCommands with apt/pip mixes remain.
 - Fabricated-fallback ("simulated") blocks: ≥10 files — 8 fixed (Argo/Harbor/K3s/Knative/TruffleHog/Crawl4AI/Groq/SSL)
 - `Pebble {{ inputs.* }}` inside script/command fields: 445 files; inside SQL/query fields: 251 files — mostly operator-supplied inputs by design (see Remaining)
 
@@ -52,17 +60,13 @@ dispatches `validate-blueprints` per workflow docs.
 
 1. **`:latest` / untagged container images** — 135 occurrences / 42 distinct images / 109 files.
    Done: Kestra dbt/pydata digests (#5146, 26 files) + legacy kubectl/helm digests (#5151, 16 files).
-   Remaining: third-party images (`minio/mc:latest` 9, `hashicorp/terraform:latest` 7,
-   `cytopia/ansible:latest-tools` 7, `azure-cli:latest` 8, …) — same digest-pin pattern, follow-up batches.
+   Done: third-party digests for 26 images (#5159, 38 files). Unresolvable: minio/mc, pyupio/pip-audit (401), azure-cli (MCR token unreachable) — left tagged. Remaining :latest occurrences are in files already covered by other open PRs (apply same pattern post-merge).
 2. **Legacy kubectl watch flows** — TLS verification + digest pins done (#5151, optional
    `KUBE_CA_FILE`); residual: unquoted `{{ inputs.namespace }}` / `{{ secret('MASTERURL') }}`
    in shell (env-var migration follow-up, pattern in #5134/#5137). Self-signed clusters must
    now set `KUBE_CA_FILE` (fail-closed by design).
-3. **Task timeouts** — 953/1,012 Python Script tasks have no `timeout:` field. Done for the
-   7 tasks in #5145 (disjoint subset); ~112 `requests`-calling tasks remain in files touched
-   by other open PRs — apply identical `PT30M` insertions post-merge to avoid conflicts.
-4. **Concurrency guards** — 1,624 Schedule files, 349 with `concurrency:`. Done: 240 sentinel-class
-   files (#5147–#5150, batches 1–4/11); 373 sentinel-class + non-sentinel remainder follow.
+3. **Task timeouts** — 953/1,012 Python Script tasks have no `timeout:` field. Done: 7 tasks in #5145 (disjoint) + 108 insertions consolidated into pip-batch/#5133/#5137 branches. Remaining no-timeout Python tasks are non-`requests` tasks (boto3/CLI/LLM) — same PT30M insertion pattern applies as follow-up.
+4. **Concurrency guards** — 1,624 Schedule files, 349 with `concurrency:`. Done: all 613 sentinel-class files (#5147–#5150, #5152–#5158, batches 1–11). Non-sentinel Schedule-only remainder (~440 files) still lacks concurrency blocks.
 5. **Pebble interpolation into scripts/SQL** (445 / 251 files): inputs are normally supplied by
    the (trusted) executor; risk concentrates in Webhook-triggered flows where trigger bodies
    reach shell/SQL. Targeted env-var migration is the pattern used in #5134/#5137; full sweep
