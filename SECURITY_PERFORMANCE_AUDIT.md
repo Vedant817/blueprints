@@ -44,7 +44,16 @@ Review fixes pushed after Codex bot review: #5133 gained Slack `errors:` handler
 four flows that now fail fast (cfbae0e7); #5137 null-safe commit parsing + regression test
 (aee5dc31); #5139 `ANSIBLE_HOST_KEY_CHECKING` set to `"True"` so `accept-new` actually applies
 (4f668d01 — it was the only `False` in the catalog). **Merged upstream 2026-12-14:** #5133 (TLS/fail-fast), #5134 (AWS argv/parallel), #5135 (verified downloads), #5138 (requests timeouts), #5140 (fail-fast batch 2), #5145 (PT30M timeouts) — present in upstream `main` @ `d863b0ba`.
-Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166 (all MERGEABLE).
+Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166, #5167, #5168 (all MERGEABLE).
+
+Turn 6: #5164/#5165 (PT60M probe batches 3-4, probe-class timeout sweep complete),
+#5167 remaining :latest pins (bitnamilegacy kubectl:1.33.4 per #5151 guidance + 4 digests;
+Kestra images/minio/azure intentionally untouched), #5168 timeout batch 5 (60 files).
+Kestra validation: image `kestra/kestra:latest` finally pulled (digest 69b926bb…) and
+container started, but health endpoint never responded within ~15 min and Docker daemon
+intermittently returns 500s / hangs on logs — validation driver (kestractl + token dance)
+is prepared at the operator's temp dir; rerunning it once the daemon is healthy is the
+remaining local-validation step. Maintainer EE validation merged 6 PRs meanwhile.
 
 Turn 5: #5164 PT60M probe batch (60 files/89 tasks), #5165 final probe-class batch
 (88 files/115 tasks — probe-class timeout sweep complete), #5166 quoting standalone
