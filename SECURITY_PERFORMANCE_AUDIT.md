@@ -46,6 +46,13 @@ four flows that now fail fast (cfbae0e7); #5137 null-safe commit parsing + regre
 (4f668d01 — it was the only `False` in the catalog). **Merged upstream 2026-12-14:** #5133 (TLS/fail-fast), #5134 (AWS argv/parallel), #5135 (verified downloads), #5138 (requests timeouts), #5140 (fail-fast batch 2), #5145 (PT30M timeouts) — present in upstream `main` @ `d863b0ba`.
 Open at last check: #5137, #5139, #5151, #5159, #5161, #5162, #5163, #5164, #5165, #5166, #5167, #5168, #5169, #5170, #5171, #5172, #5173, #5174, #5175, #5176, #5177 (all MERGEABLE).
 
+Turn 23: end-to-end measurement in Docker (python:3.11-slim, 100ms stub latency):
+OLD pip-install-every-run 18.62s + sequential = 38.66s (N=200) / 18.72s (N=1);
+NEW warm-cache venv 0.105s + parallel = ~1.3s (N=200) / ~0.2-0.3s (N=1).
+Stage ratio ~177x; total wall-clock ~30x (batch) to ~58-83x (single-probe).
+Posted to #5161. Upstream unchanged; no new feedback/merges; Docker create-path
+intermittent (worked this turn for the bench).
+
 Turn 22: upstream unchanged, no merges/conflicts/feedback across the 20 open PRs.
 Live-validation evidence comments are now posted on every flow PR (#5172 was the last
 gap, 8/8 valid). Series is blocked on maintainer review/merge; Docker-daemon health
