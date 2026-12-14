@@ -43,7 +43,13 @@ Maintainer decisions (MartinRst, 2026-12-14):
 Review fixes pushed after Codex bot review: #5133 gained Slack `errors:` handlers for the
 four flows that now fail fast (cfbae0e7); #5137 null-safe commit parsing + regression test
 (aee5dc31); #5139 `ANSIBLE_HOST_KEY_CHECKING` set to `"True"` so `accept-new` actually applies
-(4f668d01 — it was the only `False` in the catalog). Open at last check: #5133, #5134, #5135, #5137, #5138, #5139, #5140, #5145, #5151, #5159, #5161.
+(4f668d01 — it was the only `False` in the catalog). Open at last check: #5133, #5134, #5135, #5137, #5138, #5139, #5140, #5145, #5151, #5159, #5161, #5162, #5163.
+
+Turn 3 additions:
+- #5139: Proxmox sandbox exception per maintainer (known_hosts=/dev/null restored there; accept-new elsewhere). #5151: version tags (bitnamilegacy/kubectl:1.33.4, dtzar/helm-kubectl:4.3.3) + helmdriftwatch CA propagation into kubeconfig (both variants YAML-validated).
+- #5161 grew webhook fixes for ai-math (env) + asyncapi (fetchType STORE/trigger.uri).
+- [#5162](https://github.com/kestra-io/blueprints/pull/5162): webhook SQL escaping (llm-token-budget), env (ai-vulnerability), quoted paths (buf/squawk). Webhook census: 10 flows with trigger.* in code contexts; bigquery SQL passthrough/RAG/PromQL are by-design keyed inputs.
+- [#5163](https://github.com/kestra-io/blueprints/pull/5163): PT60M timeouts, 78 network Python tasks / 57 disjoint files.
 
 Contribution-rule compliance (README + PR template): all changes inside `flows/`,
 `id` == filename, `extend` 9 fields intact, tags from taxonomy, `demo: false` unchanged,
